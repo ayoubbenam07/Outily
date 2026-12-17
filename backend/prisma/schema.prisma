@@ -1,0 +1,325 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==================== ENUMS ====================
+
+enum Role {
+  ADMIN
+  CONFIRMATEUR
+}
+
+enum ProductStatus {
+  ACTIVE
+  DRAFT
+  OUT_OF_STOCK
+  ARCHIVED
+}
+
+enum DeliveryType {
+  STOP_DESK
+  HOME
+}
+
+enum OrderStatus {
+  NEW
+  ATTEMPT_1
+  ATTEMPT_2
+  ATTEMPT_3
+  CALLBACK_SCHEDULED
+  CONFIRMED
+  SHIPPED
+  IN_TRANSIT
+  AT_DESK
+  OUT_FOR_DELIVERY
+  DELIVERED
+  RETURN_IN_PROGRESS
+  RETURNED
+  CANCELLED
+}
+
+enum CancelReason {
+  NO_ANSWER
+  TOO_EXPENSIVE
+  FAKE_NUMBER
+  CHANGED_MIND
+  OUT_OF_ZONE
+  DUPLICATE
+  OTHER
+}
+
+enum ReturnResolution {
+  PENDING
+  RESTOCKED
+  DAMAGED_LOSS
+}
+
+enum AdPlatform {
+  META
+  TIKTOK
+  OTHER
+}
+
+enum ForeignCurrency {
+  USD
+  EUR
+  DZD
+}
+
+enum PayoutStatus {
+  PENDING
+  PARTIAL
+  RECONCILED
+}
+
+// ==================== MODELS ====================
+
+model User {
+  id             String     @id @default(cuid())
+  name           String
+  email          String     @unique
+  passwordHash   String
+  role           Role       @default(CONFIRMATEUR)
+  isActive       Boolean    @default(true)
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  orderLogs      OrderLog[]
+  assignedOrders Order[]    @relation("AssignedOrders")
+}
+
+model Product {
+  id                String          @id @default(cuid())
+  slug              String          @unique
+  sku               String          @unique
+  titleFr           String
+  titleAr           String?
+  category          String          // e.g., "eclairage", "camping", "outils", "packs"
+  useCases          String[]        // e.g., ["randonnee", "auto", "maison"]
+  descriptionFr     String?
+  descriptionAr     String?
+  priceDzd          Int
+  compareAtDzd      Int?
+  costDzd           Int             // Wholesale COGS per unit
+  packagingCostDzd  Int             @default(50)
+  stock             Int             @default(0)
+  lowStockThreshold Int             @default(10)
+  status            ProductStatus   @default(DRAFT)
+  adFocusMode       Boolean         @default(true) // Hides full navbar on ?utm_source=fb
+  imagesJson        Json            // [{ url, alt, isDarkDemo, order }]
+  specsJson         Json?           // [{ icon, label, value }]
+  boxContentsJson   Json?           // ["1x Lampe Zoom", "1x Câble USB-C"]
+  faqJson           Json?           // [{ qFr, aFr, qAr, aAr }]
+  rating            Float           @default(4.9)
+  reviewCount       Int             @default(0)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  bundles           ProductBundle[]
+  orderItems        OrderItem[]
+  adSpendLogs       AdSpendLog[]
+
+  @@index([category, status])
+}
+
+model ProductBundle {
+  id           String      @id @default(cuid())
+  productId    String
+  labelFr      String      // e.g., "Pack x2 — Économisez 900 DA"
+  labelAr      String?
+  quantity     Int         // e.g., 2
+  priceDzd     Int         // Total bundle price in DZD
+  freeStopDesk Boolean     @default(false)
+  freeHome     Boolean     @default(false)
+  isPopular    Boolean     @default(false)
+  sortOrder    Int         @default(0)
+
+  product      Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderItems   OrderItem[]
+
+  @@index([productId])
+}
+
+model WilayaRate {
+  code             Int      @id // 1 to 58
+  nameFr           String
+  nameAr           String
+  homePriceDzd     Int
+  stopDeskPriceDzd Int
+  returnFeeDzd     Int      @default(300)
+  deliveryDays     String   @default("24-72h")
+  isActive         Boolean  @default(true)
+  communesJson     Json?    // Optional cached array of communes
+  updatedAt        DateTime @updatedAt
+
+  orders           Order[]
+}
+
+model Customer {
+  id              String   @id @default(cuid())
+  phone           String   @unique // Normalized 10-digit Algerian format: 05/06/07XXXXXXXX
+  fullName        String
+  lastWilayaCode  Int?
+  totalOrders     Int      @default(0)
+  deliveredOrders Int      @default(0)
+  returnedOrders  Int      @default(0)
+  totalSpentDzd   Int      @default(0)
+  isBlacklisted   Boolean  @default(false)
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  orders          Order[]
+
+  @@index([isBlacklisted])
+}
+
+model Order {
+  id                 String           @id @default(cuid())
+  reference          String           @unique // e.g., "OUT-1001"
+  customerId         String
+  customerName       String
+  customerPhone      String
+  wilayaCode         Int
+  commune            String
+  address            String?
+  deliveryType       DeliveryType     @default(STOP_DESK)
+
+  // Pricing snapshot (in DZD)
+  subtotalDzd        Int
+  shippingDzd        Int
+  discountDzd        Int              @default(0)
+  totalDzd           Int
+  returnFeeDzd       Int              @default(0) // Applied only if RETURNED
+
+  // Workflow & Confirmation
+  status             OrderStatus      @default(NEW)
+  assignedToUserId   String?
+  callAttempts       Int              @default(0)
+  callbackAt         DateTime?
+  cancelReason       CancelReason?
+  internalNotes      String?
+
+  // Fraud & Risk flags
+  isDuplicate24h     Boolean          @default(false)
+  isSuspectBlacklist Boolean          @default(false)
+
+  // Carrier Integration
+  carrierName        String?          // e.g., "YALIDINE", "ZR_EXPRESS", "MAYSTRO", "ECOTRACK"
+  trackingCode       String?          @unique
+  carrierStatus      String?
+  returnResolution   ReturnResolution @default(PENDING)
+  shippedAt          DateTime?
+  deliveredAt        DateTime?
+
+  // Ad Attribution (UTM)
+  utmSource          String?
+  utmMedium          String?
+  utmCampaign        String?
+  utmContent         String?          // Video creative name
+  ipAddress          String?
+  userAgent          String?
+
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  customer           Customer         @relation(fields: [customerId], references: [id])
+  wilaya             WilayaRate       @relation(fields: [wilayaCode], references: [code])
+  assignedTo         User?            @relation("AssignedOrders", fields: [assignedToUserId], references: [id], onDelete: SetNull)
+  items              OrderItem[]
+  logs               OrderLog[]
+
+  @@index([status, createdAt])
+  @@index([customerPhone])
+  @@index([wilayaCode])
+  @@index([utmCampaign, utmContent])
+  @@index([assignedToUserId])
+}
+
+model OrderItem {
+  id               String         @id @default(cuid())
+  orderId          String
+  productId        String
+  bundleId         String?
+  productTitle     String         // Snapshot
+  quantity         Int
+  unitPriceDzd     Int            // Snapshot selling price
+  unitCostDzd      Int            // Snapshot COGS for accurate historical P&L
+  packagingCostDzd Int            // Snapshot packaging cost
+
+  order            Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product          Product        @relation(fields: [productId], references: [id])
+  bundle           ProductBundle? @relation(fields: [bundleId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model OrderLog {
+  id        String   @id @default(cuid())
+  orderId   String
+  userId    String?
+  action    String   // e.g., "STATUS_CHANGED", "CALL_ATTEMPT", "CARRIER_PUSH", "EDITED"
+  note      String?
+  createdAt DateTime @default(now())
+
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([orderId, createdAt])
+}
+
+model AdSpendLog {
+  id            String          @id @default(cuid())
+  date          DateTime        @db.Date
+  platform      AdPlatform      @default(META)
+  productId     String?
+  campaignName  String?
+  amountForeign Float
+  currency      ForeignCurrency @default(USD)
+  exchangeRate  Float           // e.g., 225.0 DZD per USD
+  amountDzd     Int             // Computed: Math.round(amountForeign * exchangeRate)
+  notes         String?
+  createdAt     DateTime        @default(now())
+
+  product       Product?        @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([date, platform])
+}
+
+model CarrierPayout {
+  id           String       @id @default(cuid())
+  carrierName  String
+  periodStart  DateTime     @db.Date
+  periodEnd    DateTime     @db.Date
+  expectedDzd  Int
+  receivedDzd  Int          @default(0)
+  status       PayoutStatus @default(PENDING)
+  reference    String?      // CCP / Bank transfer ref
+  paidAt       DateTime?
+  notes        String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model FixedExpense {
+  id          String   @id @default(cuid())
+  date        DateTime @db.Date
+  category    String   // e.g., "PACKAGING", "DOMAIN", "SAMPLES", "CONFIRMATION_STAFF", "OTHER"
+  description String
+  amountDzd   Int
+  createdAt   DateTime @default(now())
+
+  @@index([date])
+}
+
+model StoreSetting {
+  key       String   @id // e.g., "announcement_bar", "whatsapp_number", "meta_pixel_id"
+  value     String
+  updatedAt DateTime @updatedAt
+}

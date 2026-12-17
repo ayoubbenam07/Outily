@@ -1,0 +1,43 @@
+{
+  "name": "outily-backend",
+  "version": "1.0.0",
+  "description": "Outily Algerian COD E-Commerce REST API",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "vercel-build": "prisma generate",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "node prisma/seed.js"
+  },
+  "keywords": [
+    "outily",
+    "ecommerce",
+    "cod",
+    "algeria",
+    "express",
+    "prisma"
+  ],
+  "dependencies": {
+    "@prisma/adapter-pg": "latest",
+    "@prisma/client": "latest",
+    "bcryptjs": "latest",
+    "cors": "latest",
+    "dotenv": "latest",
+    "express": "latest",
+    "express-rate-limit": "latest",
+    "helmet": "latest",
+    "jsonwebtoken": "latest",
+    "pg": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "nodemon": "latest",
+    "prisma": "^7.10.1"
+  }
+}
