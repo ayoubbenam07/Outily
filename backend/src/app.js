@@ -62,7 +62,8 @@ app.get("/api/health", async (_req, res) => {
         database: "connected",
       },
     });
-  } catch {
+  } catch (err) {
+    console.error("[HealthCheck] DB connection error:", err?.message || err);
     res.status(503).json({
       success: false,
       error: { code: "DB_UNAVAILABLE", message: "Base de données indisponible." },
