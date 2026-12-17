@@ -19,6 +19,7 @@ import financeRoutes from "./modules/finance/finance.routes.js";
 import customersRoutes from "./modules/customers/customers.routes.js";
 import analyticsRoutes from "./modules/analytics/analytics.routes.js";
 import settingsRoutes from "./modules/settings/settings.routes.js";
+import uploadsRoutes from "./modules/uploads/uploads.routes.js";
 
 const app = express();
 
@@ -73,6 +74,7 @@ app.use("/api/v1/admin/finance", financeRoutes);
 app.use("/api/v1/admin/customers", customersRoutes);
 app.use("/api/v1/admin/analytics", analyticsRoutes);
 app.use("/api/v1/admin/settings", settingsRoutes);
+app.use("/api/v1/admin/uploads", uploadsRoutes);
 
 // 404 & Global Error Handler
 app.use(notFoundHandler);
