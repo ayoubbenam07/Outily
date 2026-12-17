@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
+    "build": "prisma generate",
+    "postinstall": "prisma generate",
     "vercel-build": "prisma generate",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
@@ -36,10 +38,10 @@
     "jsonwebtoken": "latest",
     "multer": "^2.5.0",
     "pg": "latest",
+    "prisma": "^7.10.1",
     "zod": "latest"
   },
   "devDependencies": {
-    "nodemon": "latest",
-    "prisma": "^7.10.1"
+    "nodemon": "latest"
   }
 }

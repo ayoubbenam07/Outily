@@ -28,8 +28,9 @@ const envSchema = z.object({
 const parsed = envSchema.safeParse(process.env);
 
 if (!parsed.success) {
-  console.error("❌ Invalid environment variables:", parsed.error.flatten().fieldErrors);
-  process.exit(1);
+  const details = JSON.stringify(parsed.error.flatten().fieldErrors);
+  console.error("❌ Invalid environment variables:", details);
+  throw new Error(`Invalid environment variables: ${details}`);
 }
 
 export const env = parsed.data;

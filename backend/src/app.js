@@ -38,7 +38,18 @@ app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(requestLogger);
 
-// Health Check
+// Root & Health Check
+app.get("/", (_req, res) => {
+  res.json({
+    success: true,
+    data: {
+      service: "outily-backend",
+      version: "v1",
+      health: "/api/health",
+    },
+  });
+});
+
 app.get("/api/health", async (_req, res) => {
   try {
     await prisma.$queryRaw`SELECT 1`;

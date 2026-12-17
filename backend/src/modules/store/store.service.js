@@ -337,7 +337,7 @@ export async function createCodOrder(
     });
 
     return order;
-  });
+  }, { maxWait: 10000, timeout: 15000 });
 
   // Non-blocking Meta CAPI event (only for storefront/ad orders)
   if (!createdByUserId) {
