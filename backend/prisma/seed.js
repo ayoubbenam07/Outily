@@ -287,6 +287,193 @@ async function main() {
   }
   console.log("✅ Sample Outily products & bundles seeded.");
 
+  // 4b. Seed Z-727 LED Emergency Lamp (AC/DC, USB-C, 20W)
+  const existingZ727 = await prisma.product.findUnique({
+    where: { slug: "ampoule-led-urgence-z727" },
+  });
+
+  if (existingZ727) {
+    await prisma.product.update({
+      where: { slug: "ampoule-led-urgence-z727" },
+      data: {
+        imagesJson: [
+          {
+            url: "/images/z727-real-studio-hook.jpg",
+            alt: "Ampoule LED d'Urgence Z-727 avec crochet",
+            isDarkDemo: false,
+            order: 0,
+          },
+          {
+            url: "/images/z727-real-studio-kit.jpg",
+            alt: "Kit complet Z-727 avec crochet et câble USB-C",
+            isDarkDemo: false,
+            order: 1,
+          },
+          {
+            url: "/images/z727-real-info-hero.jpg",
+            alt: "Lampe LED de secours Z-727 20W E27",
+            isDarkDemo: false,
+            order: 2,
+          },
+          {
+            url: "/images/z727-info-2-features.jpg",
+            alt: "Éclairage de secours polyvalent AC/DC",
+            isDarkDemo: false,
+            order: 3,
+          },
+          {
+            url: "/images/z727-info-3-modes.jpg",
+            alt: "3 modes d'utilisation Z-727",
+            isDarkDemo: false,
+            order: 4,
+          },
+          {
+            url: "/images/z727-info-4-details.jpg",
+            alt: "Détails techniques Z-727",
+            isDarkDemo: false,
+            order: 5,
+          },
+          {
+            url: "/images/z727-usage-home.jpg",
+            alt: "Éclairage maison en cas de coupure",
+            isDarkDemo: true,
+            order: 6,
+          },
+          {
+            url: "/images/z727-usage-camping.jpg",
+            alt: "Utilisation camping sous tente",
+            isDarkDemo: true,
+            order: 7,
+          },
+        ],
+      },
+    });
+    console.log("✅ Z-727 Emergency LED Lamp images updated.");
+  } else {
+    await prisma.product.create({
+      data: {
+        slug: "ampoule-led-urgence-z727",
+        sku: "OUT-Z727-20W",
+        titleFr: "Ampoule LED d'Urgence Z-727 — 20W Rechargeable USB-C (AC/DC)",
+        titleAr: "مصباح طوارئ LED Z-727 — 20 واط قابل للشحن USB-C",
+        category: "eclairage",
+        useCases: ["maison", "camping", "randonnee", "auto"],
+        descriptionFr:
+          "Ampoule LED intelligente Z-727 AC/DC à double usage : vissez-la sur une douille E27 standard (85-265V) ou utilisez-la sans fil grâce à ses 2 batteries lithium intégrées et son crochet de suspension. Recharge rapide USB Type-C, autonomie d'urgence 3 à 4h, protection contre la surcharge.",
+        descriptionAr:
+          "مصباح طوارئ LED ذكي Z-727 يعمل بالكهرباء (E27) أو بالبطارية المدمجة القابلة للشحن عبر USB Type-C. مزود بخطاف تعليق للتخييم وانقطاع الكهرباء، مع حماية من الشحن الزائد.",
+        priceDzd: 1800,
+        compareAtDzd: 2400,
+        costDzd: 750,
+        packagingCostDzd: 50,
+        stock: 999999,
+        lowStockThreshold: 10,
+        status: "ACTIVE",
+        adFocusMode: true,
+        imagesJson: [
+          {
+            url: "/images/z727-real-studio-hook.jpg",
+            alt: "Ampoule LED d'Urgence Z-727 avec crochet",
+            isDarkDemo: false,
+            order: 0,
+          },
+          {
+            url: "/images/z727-real-studio-kit.jpg",
+            alt: "Kit complet Z-727 avec crochet et câble USB-C",
+            isDarkDemo: false,
+            order: 1,
+          },
+          {
+            url: "/images/z727-real-info-hero.jpg",
+            alt: "Lampe LED de secours Z-727 20W E27",
+            isDarkDemo: false,
+            order: 2,
+          },
+          {
+            url: "/images/z727-info-2-features.jpg",
+            alt: "Éclairage de secours polyvalent AC/DC",
+            isDarkDemo: false,
+            order: 3,
+          },
+          {
+            url: "/images/z727-info-3-modes.jpg",
+            alt: "3 modes d'utilisation Z-727",
+            isDarkDemo: false,
+            order: 4,
+          },
+          {
+            url: "/images/z727-info-4-details.jpg",
+            alt: "Détails techniques Z-727",
+            isDarkDemo: false,
+            order: 5,
+          },
+          {
+            url: "/images/z727-usage-home.jpg",
+            alt: "Éclairage maison en cas de coupure",
+            isDarkDemo: true,
+            order: 6,
+          },
+          {
+            url: "/images/z727-usage-camping.jpg",
+            alt: "Utilisation camping sous tente",
+            isDarkDemo: true,
+            order: 7,
+          },
+        ],
+        specsJson: [
+          { label: "Puissance", value: "20W (Urgence 3W)" },
+          { label: "Autonomie sans fil", value: "3 à 4 heures" },
+          { label: "Recharge", value: "USB Type-C (4h)" },
+          { label: "Tension", value: "AC 85–265V / E27" },
+          { label: "Température", value: "8500–9000K (Blanc Froid)" },
+          { label: "Durée de vie", value: "~50 000 heures" },
+        ],
+        boxContentsJson: [
+          "1x Ampoule LED d'Urgence Z-727 (2 batteries intégrées)",
+          "1x Crochet de suspension métallique",
+          "1x Câble de charge USB Type-C",
+        ],
+        faqJson: [
+          {
+            qFr: "Comment fonctionne-t-elle lors d'une coupure de courant ?",
+            aFr: "Si elle est vissée sur une douille E27 allumée, elle bascule automatiquement sur ses batteries intégrées dès la coupure. Vous pouvez aussi l'allumer manuellement avec le bouton rouge.",
+          },
+          {
+            qFr: "Puis-je l'utiliser en camping ou dans la voiture ?",
+            aFr: "Oui ! Fixez simplement le crochet métallique fourni et rechargez-la via n'importe quel chargeur USB-C ou powerbank.",
+          },
+        ],
+        rating: 4.9,
+        reviewCount: 42,
+        bundles: {
+          create: [
+            {
+              labelFr: "Pack x2 — Économisez 400 DA",
+              labelAr: "عرض قطعتين — وفر 400 دج",
+              quantity: 2,
+              priceDzd: 3200,
+              freeStopDesk: false,
+              freeHome: false,
+              isPopular: true,
+              sortOrder: 1,
+            },
+            {
+              labelFr: "Pack Maison x3 + Stop Desk Gratuit",
+              labelAr: "عرض المنزل x3 + توصيل مجاني للمكتب",
+              quantity: 3,
+              priceDzd: 4500,
+              freeStopDesk: true,
+              freeHome: false,
+              isPopular: false,
+              sortOrder: 2,
+            },
+          ],
+        },
+      },
+    });
+    console.log("✅ Z-727 Emergency LED Lamp seeded.");
+  }
+
   // 5. Seed default StoreSettings
   const defaultSettings = [
     { key: "announcement_bar", value: "Livraison 58 Wilayas — Paiement à la réception (COD)" },
