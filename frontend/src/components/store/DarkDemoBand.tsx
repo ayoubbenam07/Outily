@@ -26,10 +26,10 @@ export function DarkDemoBand() {
               <Flashlight className="h-3.5 w-3.5" strokeWidth={1.5} />
               {t.nightBand.eyebrow}
             </span>
-            <h2 className="text-[28px] font-bold tracking-[-0.03em] leading-[1.1] md:text-[44px]">
+            <h2 className="text-2xl font-bold tracking-[-0.03em] leading-[1.1] sm:text-[30px] md:text-[44px]">
               {t.nightBand.title}
             </h2>
-            <p className="max-w-lg text-[15px] leading-relaxed text-[#A1A1AA]">
+            <p className="max-w-lg text-sm leading-relaxed text-[#A1A1AA] sm:text-[15px]">
               {t.nightBand.subtitle}
             </p>
             <div className="pt-2">

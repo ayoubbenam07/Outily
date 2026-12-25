@@ -21,23 +21,23 @@ export function BundleSelector({
   const sorted = [...bundles].sort((a, b) => a.sortOrder - b.sortOrder);
 
   return (
-    <div className="space-y-2.5">
+    <div className="space-y-2">
       {/* Default 1-Unit Option */}
       <button
         type="button"
         suppressHydrationWarning
         onClick={() => onSelect(null)}
         className={cn(
-          "flex w-full items-center justify-between rounded-xl border p-3.5 text-start transition-colors",
+          "flex w-full items-center justify-between gap-3 rounded-xl border p-3 text-start transition-colors sm:p-3.5",
           selectedBundleId === null
             ? "border-[1.5px] border-[#111111] bg-[#F9FAFB]"
             : "border-[#E4E4E7] bg-white hover:border-[#A1A1AA]"
         )}
       >
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
           <span
             className={cn(
-              "flex h-4 w-4 items-center justify-center rounded-full border",
+              "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
               selectedBundleId === null
                 ? "border-[#111111] bg-[#111111]"
                 : "border-[#A1A1AA]"
@@ -47,13 +47,13 @@ export function BundleSelector({
               <span className="h-1.5 w-1.5 rounded-full bg-white" />
             )}
           </span>
-          <div>
-            <p className="text-sm font-semibold text-[#111111]">
+          <div className="min-w-0">
+            <p className="text-[13px] font-semibold text-[#111111] sm:text-sm">
               {t.cod.unitSingle}
             </p>
           </div>
         </div>
-        <span className="text-sm font-semibold text-[#111111] tabular-nums">
+        <span className="shrink-0 whitespace-nowrap text-[13px] font-semibold text-[#111111] tabular-nums sm:text-sm">
           {formatDzd(basePriceDzd)}
         </span>
       </button>
@@ -71,16 +71,16 @@ export function BundleSelector({
             suppressHydrationWarning
             onClick={() => onSelect(bundle.id)}
             className={cn(
-              "relative flex w-full items-center justify-between rounded-xl border p-3.5 text-start transition-colors",
+              "relative flex w-full items-center justify-between gap-3 rounded-xl border p-3 text-start transition-colors sm:p-3.5",
               active
                 ? "border-[1.5px] border-[#111111] bg-[#F9FAFB]"
                 : "border-[#E4E4E7] bg-white hover:border-[#A1A1AA]"
             )}
           >
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
               <span
                 className={cn(
-                  "flex h-4 w-4 items-center justify-center rounded-full border",
+                  "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
                   active
                     ? "border-[#111111] bg-[#111111]"
                     : "border-[#A1A1AA]"
@@ -90,13 +90,13 @@ export function BundleSelector({
                   <span className="h-1.5 w-1.5 rounded-full bg-white" />
                 )}
               </span>
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-sm font-semibold text-[#111111]">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  <p className="text-[13px] font-semibold leading-snug text-[#111111] sm:text-sm">
                     {label}
                   </p>
                   {bundle.isPopular && (
-                    <span className="rounded-full bg-[#111111] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                    <span className="shrink-0 rounded-full bg-[#111111] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-white sm:text-[10px]">
                       {t.cod.popular}
                     </span>
                   )}
@@ -110,7 +110,7 @@ export function BundleSelector({
                 )}
               </div>
             </div>
-            <span className="text-sm font-semibold text-[#111111] tabular-nums">
+            <span className="shrink-0 whitespace-nowrap text-[13px] font-semibold text-[#111111] tabular-nums sm:text-sm">
               {formatDzd(bundle.priceDzd)}
             </span>
           </button>

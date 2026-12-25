@@ -13,7 +13,7 @@ export function Logo({ href = "/", inverted = false, className }: LogoProps) {
       src="/images/outily-logo.png"
       alt="outily"
       className={cn(
-        "h-[26px] w-auto select-none object-contain",
+        "h-5 w-auto select-none object-contain sm:h-[24px]",
         inverted && "brightness-0 invert",
         className
       )}

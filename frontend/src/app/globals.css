@@ -61,4 +61,30 @@
       linear-gradient(to bottom, rgba(228, 228, 231, 0.45) 1px, transparent 1px);
     background-size: 48px 48px;
   }
+
+  /* Continuous horizontal scrolling announcement bar */
+  @keyframes marquee-scroll {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 26s linear infinite;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee {
+      animation: none;
+    }
+  }
 }

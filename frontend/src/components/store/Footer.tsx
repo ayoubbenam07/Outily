@@ -61,10 +61,10 @@ export function Footer() {
             </p>
             <div className="mt-4 flex flex-col space-y-2 text-xs text-[#E4E4E7]">
               <Link href="/a-propos" className="hover:underline">
-                À propos d&apos;Outily
+                {t.footer.about}
               </Link>
               <Link href="/livraison-retours" className="hover:underline">
-                Livraison 58 Wilayas &amp; Retours
+                {t.footer.shippingReturns}
               </Link>
             </div>
           </div>
@@ -90,12 +90,12 @@ export function Footer() {
                   aria-label="Envoyer"
                   className="ms-2 text-white/80 hover:text-white"
                 >
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                  <ArrowRight className="h-4 w-4 rtl:rotate-180" strokeWidth={1.5} />
                 </button>
               </div>
               {subscribed && (
                 <p className="mt-2 text-xs text-[#10B981]">
-                  Merci, vous serez informé des prochains arrivages.
+                  {t.footer.newsletterSuccess}
                 </p>
               )}
             </form>
@@ -108,7 +108,9 @@ export function Footer() {
             </p>
             <div className="mt-4 space-y-2 text-sm text-[#A1A1AA]">
               <p>{t.footer.hours}</p>
-              <p className="font-medium text-white tabular-nums">0555 00 24 58</p>
+              <p dir="ltr" className="inline-block font-medium text-white tabular-nums">
+                0555 00 24 58
+              </p>
               <p>{t.footer.location}</p>
             </div>
           </div>

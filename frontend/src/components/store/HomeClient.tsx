@@ -62,10 +62,10 @@ export function HomeClient({ products }: { products: Product[] }) {
               <span className="h-1.5 w-1.5 rounded-full bg-[#111111]" />
               {t.hero.eyebrow}
             </span>
-            <h1 className="mx-auto mt-6 max-w-3xl text-[32px] font-bold tracking-[-0.03em] leading-[1.08] text-[#111111] md:text-[56px]">
+            <h1 className="mx-auto mt-5 max-w-3xl text-[26px] font-bold tracking-[-0.03em] leading-[1.1] text-[#111111] sm:mt-6 sm:text-[34px] md:text-[52px]">
               {t.hero.title}
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-[1.6] text-[#52525B] md:text-base">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-[1.6] text-[#52525B] sm:mt-5 md:text-base">
               {t.hero.subtitle}
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -94,7 +94,7 @@ export function HomeClient({ products }: { products: Product[] }) {
                     <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                     Contrôle qualité Alger · Expédition 24–72h
                   </span>
-                  <h2 className="text-xl font-bold tracking-[-0.02em] text-[#111111] md:text-2xl">
+                  <h2 className="text-lg font-bold tracking-[-0.02em] text-[#111111] sm:text-xl md:text-2xl">
                     Éclairage tactique, bivouac &amp; outils d&apos;urgence
                   </h2>
                   <p className="text-sm text-[#52525B]">
@@ -104,7 +104,7 @@ export function HomeClient({ products }: { products: Product[] }) {
                 </div>
                 <div className="md:col-span-5 grid grid-cols-2 gap-3 text-start">
                   <div className="rounded-xl border border-[#E4E4E7] bg-[#F9FAFB] p-4">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#A1A1AA]">
+                    <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#52525B]">
                       Wilayas
                     </p>
                     <p className="mt-1 text-2xl font-bold text-[#111111] tabular-nums">
@@ -112,7 +112,7 @@ export function HomeClient({ products }: { products: Product[] }) {
                     </p>
                   </div>
                   <div className="rounded-xl border border-[#E4E4E7] bg-[#F9FAFB] p-4">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#A1A1AA]">
+                    <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#52525B]">
                       Satisfaction
                     </p>
                     <p className="mt-1 text-2xl font-bold text-[#111111] tabular-nums">

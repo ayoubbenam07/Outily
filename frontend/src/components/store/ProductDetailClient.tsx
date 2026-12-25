@@ -117,9 +117,9 @@ export function ProductDetailClient({
 
             {/* Right 45% (5 cols): White Bordered COD Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-[#E4E4E7] bg-white p-6 space-y-6">
+              <div className="rounded-2xl border border-[#E4E4E7] bg-white p-4 space-y-5 sm:p-6 sm:space-y-6">
                 {/* Header: Title, Rating, Price */}
-                <div className="space-y-2 border-b border-[#E4E4E7] pb-5">
+                <div className="space-y-2 border-b border-[#E4E4E7] pb-4 sm:pb-5">
                   <div className="flex items-center gap-1.5">
                     <div className="flex items-center gap-0.5">
                       {Array.from({ length: 5 }).map((_, i) => (
@@ -135,7 +135,7 @@ export function ProductDetailClient({
                     </span>
                   </div>
 
-                  <h1 className="text-2xl font-bold tracking-[-0.02em] text-[#111111]">
+                  <h1 className="text-xl font-bold tracking-[-0.02em] text-[#111111] sm:text-2xl">
                     {title}
                   </h1>
 
@@ -144,11 +144,11 @@ export function ProductDetailClient({
                     compareAt={
                       selectedBundle ? null : product.compareAtDzd ?? null
                     }
-                    className="text-2xl font-bold"
+                    className="text-xl font-bold sm:text-2xl"
                   />
 
                   {description && (
-                    <p className="pt-1 text-sm leading-relaxed text-[#52525B]">
+                    <p className="pt-1 text-[13px] leading-relaxed text-[#52525B] sm:text-sm">
                       {description}
                     </p>
                   )}
@@ -204,12 +204,9 @@ export function ProductDetailClient({
 
                 {/* Embedded 58-Wilaya COD Form */}
                 <div className="space-y-3 pt-1">
-                  <div>
-                    <h2 className="text-sm font-semibold text-[#111111]">
-                      {t.cod.title}
-                    </h2>
-                    <p className="text-xs text-[#52525B]">{t.cod.subtitle}</p>
-                  </div>
+                  <h2 className="text-sm font-semibold text-[#111111] sm:text-base">
+                    {t.cod.title}
+                  </h2>
 
                   <CodOrderForm
                     product={product}

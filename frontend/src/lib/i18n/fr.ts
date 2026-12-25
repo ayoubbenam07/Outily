@@ -60,8 +60,7 @@ export const fr = {
     title: "Testé sur les routes d'Algérie.",
   },
   cod: {
-    title: "Commander en 30 secondes",
-    subtitle: "Paiement cash à la réception — Vérifiez votre colis avant de payer.",
+    title: "Commander",
     fullName: "Nom complet",
     fullNamePlaceholder: "Ex: Amine Benali",
     phone: "Numéro de téléphone",
@@ -124,8 +123,11 @@ export const fr = {
     mission: "Notre mission",
     missionText:
       "Du matériel fiable pour la route, la montagne et les imprévus. Sélectionné et testé avant envoi.",
+    about: "À propos d'Outily",
+    shippingReturns: "Livraison 58 Wilayas & Retours",
     newsletter: "Restez au courant",
     newsletterPlaceholder: "Votre WhatsApp ou email",
+    newsletterSuccess: "Merci, vous serez informé des prochains arrivages.",
     support: "Assistance",
     hours: "Dim.–Jeu. · 09:00–18:00",
     location: "Alger, Algérie",

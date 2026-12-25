@@ -89,11 +89,17 @@ export function CatalogClient({
       {/* Header */}
       <div className="flex flex-col gap-4 border-b border-[#E4E4E7] pb-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#A1A1AA]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#52525B]">
             CATALOGUE OUTILY
           </p>
-          <h1 className="mt-1 text-3xl font-bold tracking-[-0.03em] text-[#111111]">
-            Tous nos produits
+          <h1 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-[#111111] sm:text-3xl">
+            {useCase === "randonnee"
+              ? "Randonnée & Bivouac"
+              : useCase === "auto"
+                ? "Urgence Auto"
+                : useCase === "maison"
+                  ? "Maison & Coupures"
+                  : "Tous nos produits"}
           </h1>
         </div>
 

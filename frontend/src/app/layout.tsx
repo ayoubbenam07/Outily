@@ -18,13 +18,45 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   display: "swap",
 });
 
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://outily.vercel.app"
+).replace(/\/$/, "");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "outily — Équipement outdoor & utilitaire en Algérie",
-    template: "%s | outily",
+    default: "Outily — Équipement outdoor en Algérie",
+    template: "%s | Outily",
   },
   description:
-    "Lampes tactiques, matériel de camping et outils fiables livrés dans les 58 wilayas d'Algérie. Paiement à la livraison.",
+    "Lampes tactiques, camping et outils livrés dans les 58 wilayas d'Algérie. Paiement à la livraison.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "fr_DZ",
+    url: siteUrl,
+    siteName: "Outily",
+    title: "Outily — Équipement outdoor en Algérie",
+    description:
+      "Lampes tactiques, camping et outils livrés dans les 58 wilayas d'Algérie. Paiement à la livraison.",
+    images: [
+      {
+        url: "/images/outily-logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Outily — Équipement outdoor en Algérie",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Outily — Équipement outdoor en Algérie",
+    description:
+      "Lampes tactiques, camping et outils livrés dans les 58 wilayas d'Algérie. Paiement à la livraison.",
+    images: ["/images/outily-logo.png"],
+  },
 };
 
 export default function RootLayout({
@@ -62,6 +94,25 @@ export default function RootLayout({
           </Script>
         ) : null}
         <Providers>{children}</Providers>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "Outily",
+              url: siteUrl,
+              logo: `${siteUrl}/images/outily-logo.png`,
+              contactPoint: {
+                "@type": "ContactPoint",
+                telephone: "+213555002458",
+                contactType: "customer service",
+                areaServed: "DZ",
+                availableLanguage: ["French", "Arabic"],
+              },
+            }),
+          }}
+        />
       </body>
     </html>
   );

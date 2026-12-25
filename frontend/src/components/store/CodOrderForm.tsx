@@ -241,23 +241,23 @@ export function CodOrderForm({
         <label className="mb-1.5 block text-xs font-medium text-[#52525B]">
           {t.cod.deliveryType}
         </label>
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
           <button
             type="button"
             suppressHydrationWarning
             onClick={() => setValue("deliveryType", "STOP_DESK")}
             className={cn(
-              "flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-start transition-colors",
+              "flex items-center justify-between gap-1.5 rounded-lg border px-2.5 py-2 text-start transition-colors sm:px-3.5 sm:py-2.5",
               watchedDelivery === "STOP_DESK"
                 ? "border-[1.5px] border-[#111111] bg-[#F9FAFB]"
                 : "border-[#E4E4E7] bg-white hover:border-[#A1A1AA]"
             )}
           >
-            <span className="flex items-center gap-2 text-xs font-medium text-[#111111]">
-              <Building2 className="h-4 w-4 text-[#52525B]" strokeWidth={1.5} />
-              {t.cod.stopDesk}
+            <span className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-[#111111] sm:gap-2">
+              <Building2 className="h-3.5 w-3.5 shrink-0 text-[#52525B] sm:h-4 sm:w-4" strokeWidth={1.5} />
+              <span className="truncate">{t.cod.stopDesk}</span>
             </span>
-            <span className="text-xs font-semibold text-[#111111] tabular-nums">
+            <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-[#111111] tabular-nums">
               {selectedBundle?.freeStopDesk
                 ? t.cod.free
                 : formatDzd(activeWilaya?.stopDeskPriceDzd ?? 400)}
@@ -269,17 +269,17 @@ export function CodOrderForm({
             suppressHydrationWarning
             onClick={() => setValue("deliveryType", "HOME")}
             className={cn(
-              "flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-start transition-colors",
+              "flex items-center justify-between gap-1.5 rounded-lg border px-2.5 py-2 text-start transition-colors sm:px-3.5 sm:py-2.5",
               watchedDelivery === "HOME"
                 ? "border-[1.5px] border-[#111111] bg-[#F9FAFB]"
                 : "border-[#E4E4E7] bg-white hover:border-[#A1A1AA]"
             )}
           >
-            <span className="flex items-center gap-2 text-xs font-medium text-[#111111]">
-              <Home className="h-4 w-4 text-[#52525B]" strokeWidth={1.5} />
-              {t.cod.home}
+            <span className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-[#111111] sm:gap-2">
+              <Home className="h-3.5 w-3.5 shrink-0 text-[#52525B] sm:h-4 sm:w-4" strokeWidth={1.5} />
+              <span className="truncate">{t.cod.home}</span>
             </span>
-            <span className="text-xs font-semibold text-[#111111] tabular-nums">
+            <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-[#111111] tabular-nums">
               {selectedBundle?.freeHome
                 ? t.cod.free
                 : formatDzd(activeWilaya?.homePriceDzd ?? 600)}
@@ -338,7 +338,7 @@ export function CodOrderForm({
         type="submit"
         size="lg"
         loading={isSubmitting}
-        className="w-full text-[15px] font-semibold"
+        className="w-full text-sm font-semibold sm:text-[15px]"
       >
         {isSubmitting
           ? t.cod.submitting

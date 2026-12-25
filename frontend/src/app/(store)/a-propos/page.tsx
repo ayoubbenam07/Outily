@@ -1,11 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Phone, MessageCircle, ShieldCheck } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "À propos d'Outily",
+  description:
+    "Découvrez Outily : équipements outdoor et utilitaires testés à Alger, livrés dans les 58 wilayas avec paiement à la livraison.",
+  alternates: {
+    canonical: "/a-propos",
+  },
+};
 
 export default function AProposPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-16 md:px-8 md:py-24 space-y-12">
       <div className="space-y-4 border-b border-[#E4E4E7] pb-10">
-        <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#A1A1AA]">
+        <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#52525B]">
           À PROPOS D&apos;OUTILY
         </p>
         <h1 className="text-3xl font-bold tracking-[-0.03em] text-[#111111] md:text-4xl">

@@ -1,10 +1,20 @@
+import type { Metadata } from "next";
 import { Building2, Home, RefreshCw, ShieldCheck } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Livraison 58 Wilayas & Retours",
+  description:
+    "Livraison bureau ou domicile en 24–72h dans les 58 wilayas. Vérifiez votre colis avant de payer et profitez d'un échange 7 jours.",
+  alternates: {
+    canonical: "/livraison-retours",
+  },
+};
 
 export default function LivraisonRetoursPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-16 md:px-8 md:py-24 space-y-10">
       <div className="space-y-3 border-b border-[#E4E4E7] pb-8">
-        <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#A1A1AA]">
+        <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#52525B]">
           LIVRAISON &amp; GARANTIE
         </p>
         <h1 className="text-3xl font-bold tracking-[-0.03em] text-[#111111] md:text-4xl">

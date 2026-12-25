@@ -5,9 +5,17 @@ import { PacksClient } from "@/components/store/PacksClient";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Packs & Offres",
+  title: "Packs & Offres Duo/Trio",
   description:
-    "Découvrez nos packs et offres duo/trio avec livraison dans les 58 wilayas d'Algérie.",
+    "Économisez sur nos packs d'équipement outdoor et éclairage tactique. Livraison 58 wilayas avec paiement à la réception.",
+  alternates: {
+    canonical: "/packs",
+  },
+  openGraph: {
+    title: "Packs & Offres Duo/Trio | Outily",
+    description:
+      "Économisez sur nos packs d'équipement outdoor et éclairage tactique. Livraison 58 wilayas avec paiement à la réception.",
+  },
 };
 
 export default async function PacksPage() {
